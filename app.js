@@ -15,21 +15,28 @@
         descripcion: "Libro de texto de la segunda unidad"
       },
       {
-        nombre: "Ejercicio de práctica - Semana 1",
+        nombre: "Actividad escolar 01 - Semana 1",
+        ruta: "Archivos/PersonajeBaseParpadea.png",
+        tipo: "PNG",
+        fecha: "2026-11-22",
+        descripcion: "Diseño (frame) del personaje base completamente estatico"
+      },
+      {
+        nombre: "Actividad escolar 02 - Semana 1",
         ruta: "Archivos/PersonajeBaseParpadea.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Diseño (frames) del personaje parpadeando"
       },
       {
-        nombre: "Ejercicio de práctica 01 - Semana 2",
+        nombre: "Actividad escolar 02 - Semana 2",
         ruta: "Archivos/PersonajeBaseCamina.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Diseño (frames) del personaje caminando"
       },
       {
-        nombre: "Ejercicio de práctica 02 - Semana 2",
+        nombre: "Actividad escolar 03 - Semana 2",
         ruta: "Archivos/PersonajeBaseSalta.png",
         tipo: "PNG",
         fecha: "2026-11-22",
