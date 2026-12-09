@@ -18,7 +18,7 @@
       },
       {
         nombre: "Actividad escolar 01 - Semana 1",
-        imagen: "Archivos/BaseCharacter.png",
+        imagen: "Archivos/Basecharacter.png",
         ruta: "Archivos/BaseCharacter512px.png",
         tipo: "PNG",
         fecha: "2026-12-08",
