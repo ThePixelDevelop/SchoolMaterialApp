@@ -18,7 +18,7 @@
       },
       {
         nombre: "Actividad escolar 01 - Semana 1",
-        imagen: "Archivos/Basecharacter.png",
+        imagen: "Archivos/BaseCharacter.png",
         ruta: "Archivos/BaseCharacter512px.png",
         tipo: "PNG",
         fecha: "2026-12-08",
@@ -42,6 +42,7 @@
       },
       {
         nombre: "Actividad escolar 04 - Semana 2",
+        imagen: "Archivos/BaseCharacterJump64px.gif",
         ruta: "Archivos/PersonajeBaseSalta.png",
         tipo: "PNG",
         fecha: "2026-11-22",
@@ -49,16 +50,32 @@
       },
       {
         nombre: "Actividad escolar 05 - Semana 3",
+        imagen: "Archivos/SansSkin64px.png",
         ruta: "Archivos/PersonajeBaseSkin.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Conjunto de posibles skins para el personaje base"
       },
       {
-        nombre: "Video guía 'Creando primer juego' - Semana 3",
+        nombre: "Video guía 01 'Creando primer juego' - Semana 3",
         ruta: "Archivos/juegonuevo.mp4",
         tipo: "MP4",
         fecha: "2026-11-24",
+        descripcion: "Video simple e introductorio, que explica como crear el primer proyecto"
+      },
+      {
+        nombre: "Actividad escolar 06 - Semana 4",
+        imagen: "Archivos/JustWater64px.png",
+        ruta: "Archivos/Superficies.png",
+        tipo: "PNG",
+        fecha: "2026-12-02",
+        descripcion: "Conjunto de diseños que contiene opciones de superficies para usar dentro del juego"
+      },
+      {
+        nombre: "Video guía 02 'Creando primer juego' - Semana 4",
+        ruta: "",
+        tipo: "MP4",
+        fecha: "2026-12-09",
         descripcion: "Video simple e introductorio, que explica como crear el primer proyecto"
       }
       //{
