@@ -2,6 +2,7 @@
     const ARCHIVOS = [
       {
         nombre: "Unidad 1: Libro - Introducción a los Videojuegos",
+        imagen: "Archivos/book.png",
         ruta: "Archivos/guia-unidad1.pdf",
         tipo: "PDF",
         fecha: "2026-11-22",
@@ -9,6 +10,7 @@
       },
       {
         nombre: "Unidad 2: Libro - Creación de videojuegos",
+        imagen: "Archivos/book.png",
         ruta: "Archivos/Tecno3Unidad2DesarrolloGame.pdf",
         tipo: "PDF",
         fecha: "2026-11-22",
@@ -16,34 +18,37 @@
       },
       {
         nombre: "Actividad escolar 01 - Semana 1",
-        ruta: "Archivos/PersonajeBaseParpadea.png",
+        imagen: "Archivos/BaseCharacter.png",
+        ruta: "Archivos/BaseCharacter512px.png",
         tipo: "PNG",
-        fecha: "2026-11-22",
+        fecha: "2026-12-08",
         descripcion: "Diseño (frame) del personaje base completamente estatico"
       },
       {
         nombre: "Actividad escolar 02 - Semana 1",
+        imagen: "Archivos/BaseCharacterParpadea64.gif",
         ruta: "Archivos/PersonajeBaseParpadea.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Diseño (frames) del personaje parpadeando"
       },
       {
-        nombre: "Actividad escolar 02 - Semana 2",
+        nombre: "Actividad escolar 03 - Semana 2",
+        imagen: "Archivos/BaseCharacterCaminar64.gif",
         ruta: "Archivos/PersonajeBaseCamina.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Diseño (frames) del personaje caminando"
       },
       {
-        nombre: "Actividad escolar 03 - Semana 2",
+        nombre: "Actividad escolar 04 - Semana 2",
         ruta: "Archivos/PersonajeBaseSalta.png",
         tipo: "PNG",
         fecha: "2026-11-22",
         descripcion: "Diseño (frames) del personaje saltando"
       },
       {
-        nombre: "Ejercicio de práctica 01 - Semana 3",
+        nombre: "Actividad escolar 05 - Semana 3",
         ruta: "Archivos/PersonajeBaseSkin.png",
         tipo: "PNG",
         fecha: "2026-11-22",
@@ -84,6 +89,9 @@
         .map(
           (item) => `
           <article class="archivo">
+            <div>
+              <img src="${escaparHTML(item.imagen)}" alt="">
+            </div>
             <div>
               <p class="archivo-titulo">${escaparHTML(item.nombre)}</p>
               <div class="archivo-meta">${escaparHTML(item.tipo)} · Subido: ${escaparHTML(item.fecha)}</div>
