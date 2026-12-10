@@ -2,7 +2,7 @@
     const ARCHIVOS = [
       {
         nombre: "Unidad 1: Libro - Introducción a los Videojuegos",
-        imagen: "Archivos/book.png",
+        imagen: "Archivos/book.gif",
         ruta: "Archivos/guia-unidad1.pdf",
         tipo: "PDF",
         fecha: "2026-11-22",
@@ -10,7 +10,7 @@
       },
       {
         nombre: "Unidad 2: Libro - Creación de videojuegos",
-        imagen: "Archivos/book.png",
+        imagen: "Archivos/book.gif",
         ruta: "Archivos/Tecno3Unidad2DesarrolloGame.pdf",
         tipo: "PDF",
         fecha: "2026-11-22",
@@ -58,6 +58,7 @@
       },
       {
         nombre: "Video guía 01 'Creando primer juego' - Semana 3",
+        imagen: "Archivos/video.gif",
         ruta: "Archivos/juegonuevo.mp4",
         tipo: "MP4",
         fecha: "2026-11-24",
@@ -72,8 +73,9 @@
         descripcion: "Conjunto de diseños que contiene opciones de superficies para usar dentro del juego"
       },
       {
-        nombre: "Video guía 02 'Creando primer juego' - Semana 4",
-        ruta: "",
+        nombre: "Video guía 02 'Insertando objetos' - Semana 4",
+        imagen: "Archivos/video.gif",
+        ruta: "Archivos/Añadeobjetos.mp4",
         tipo: "MP4",
         fecha: "2026-12-09",
         descripcion: "Video simple e introductorio, que explica como crear el primer proyecto"
@@ -107,7 +109,7 @@
           (item) => `
           <article class="archivo">
             <div>
-              <img src="${escaparHTML(item.imagen)}" alt="">
+              <img src="${escaparHTML(item.imagen)}" alt="" width=64px>
             </div>
             <div>
               <p class="archivo-titulo">${escaparHTML(item.nombre)}</p>
