@@ -4,26 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-  <title>Materiales del Curso</title>
+  <script src="appterceros.js" defer></script>
+  <title>Materiales del Curso Tecnología</title>
 </head>
 <body>
   <main class="contenedor">
     <header>
-      <h1>Materiales del Curso</h1>
-      <p class="subtitulo">Descarga directa de documentos, actividades y guías compartidas en clase.</p>
+      <div>
+        <img src="logo.png" alt="Logo del curso" class="logo" width="64" height="64" />
+      </div>
+      <div>
+        <h1>Materiales del Curso</h1>
+        <p class="subtitulo">Descarga directa de documentos, actividades y guías compartidas para su uso en clase de tecnología, para los grupos de tercer grado de secundaria.</p>
+      </div>
     </header>
 
-    <input
-      type="search"
-      id="buscador"
-      class="buscador"
-      placeholder="Buscar archivo por nombre o tema..."
-      aria-label="Buscar archivo"
-    />
-    
-    <section id="lista-archivos" class="lista" aria-live="polite"></section>
-  </main>
+    <!-- La navegación permanece visible al cambiar de vista. -->
+    <nav class="navbar" aria-label="Navegación principal">
+      <button class="nav-enlace activo" type="button" data-vista="materiales" aria-controls="vista-materiales" aria-selected="true">
+        Materiales del curso
+      </button>
+      <button class="nav-enlace" type="button" data-vista="actividades" aria-controls="vista-actividades" aria-selected="false">
+        Actividades realizadas
+      </button>
+    </nav>
 
+    <!-- Solo el contenido de estas vistas cambia al navegar. -->
+    <section id="vista-materiales" class="vista activa" aria-label="Materiales del curso">
+      <input
+        type="search"
+        id="buscador"
+        class="buscador"
+        placeholder="Buscar archivo por nombre o tema..."
+        aria-label="Buscar archivo"
+      />
+      <section id="lista-archivos" class="lista" aria-live="polite"></section>
+    </section>
+
+    <section id="vista-actividades" class="vista" aria-label="Actividades realizadas" hidden>
+      <div class="panel-actividades">
+        <h2>Actividades realizadas por los alumnos</h2>
+        <p class="indicacion-actividades">Descripción de las actividades desarrolladas durante las sesiones de clase.</p>
+        <ol id="lista-actividades" class="lista-actividades"></ol>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
