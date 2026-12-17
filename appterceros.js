@@ -1,3 +1,4 @@
+
 // Edita este arreglo cada vez que agregues o quites archivos en la carpeta "Archivos/".
 const ARCHIVOS = [
   {
@@ -82,27 +83,38 @@ const ARCHIVOS = [
   }
 ];
 
-// Modifica este arreglo para agregar, quitar o cambiar las descripciones.
-// Cada elemento se muestra automáticamente como un punto numerado.
+// Las actividades de esta lista aparecen tanto en la segunda vista como en el seguimiento.
 const ACTIVIDADES = [
-  "Diseño del personaje base para el videojuego.",
-  "Creación de los cuadros de animación para representar el parpadeo del personaje.",
-  "Desarrollo de la animación de movimiento para simular que el personaje camina.",
-  "Diseño de los cuadros de animación necesarios para representar el salto del personaje.",
-  "Exploración y selección de diferentes apariencias (skins) para personalizar al personaje.",
-  "Diseño y selección de superficies que podrán utilizarse en el escenario del videojuego.",
-  "Creación del primer proyecto de videojuego e inserción de objetos en el escenario.",
-  "Diseño y selección de enemigos que podrán utilizarse en el escenario del videojuego."
+  "Diseño del personaje base para el videojuego (edición piskel).",
+  "Diseño del personaje base para el videojuego (edición PNG).",
+  "Creación de los cuadros de animación para representar el parpadeo del personaje (edición piskel).",
+  "Creación de los cuadros de animación para representar el parpadeo del personaje (edición PNG).",
+  "Desarrollo de la animación de movimiento para simular que el personaje camina (edición piskel).",
+  "Desarrollo de la animación de movimiento para simular que el personaje camina (edición PNG).",
+  "Diseño de los cuadros de animación necesarios para representar el salto del personaje (edición piskel).",
+  "Diseño de los cuadros de animación necesarios para representar el salto del personaje (edición PNG).",
+  "selección de una apariencia (skin) para personalizar al personaje base (edición piskel).",
+  "Selección de una apariencia (skin) para personalizar al personaje base (edición PNG).",
+  "Creación del primer proyecto de videojuego e inserción de primeros objetos (Personaje base) en el escenario.",
+  "Seleccionar y diseñar superficies (suelo y plataforma) que podrán usarse en el escenario del videojuego (dentro de GDevelop).",
+  "Mejora del primer proyecto de videojuego (miprimervideojuego) añadiendo las superficies y creando un diseño base estilo super mario bros"
 ];
 
 const listaEl = document.getElementById("lista-archivos");
 const buscadorEl = document.getElementById("buscador");
 const listaActividadesEl = document.getElementById("lista-actividades");
 const botonesNavegacion = document.querySelectorAll(".nav-enlace");
+const grupoProgresoEl = document.getElementById("grupo-progreso");
+const resumenGrupoEl = document.getElementById("resumen-grupo");
+const listaProgresoEl = document.getElementById("lista-progreso");
+
 const vistas = {
   materiales: document.getElementById("vista-materiales"),
-  actividades: document.getElementById("vista-actividades")
+  actividades: document.getElementById("vista-actividades"),
+  progreso: document.getElementById("vista-progreso")
 };
+
+const CLAVE_ALMACENAMIENTO = "progresoActividadesTercerGrado_v1";
 
 function escaparHTML(texto) {
   const div = document.createElement("div");
@@ -110,8 +122,10 @@ function escaparHTML(texto) {
   return div.innerHTML;
 }
 
+// GENERAR LISTA DE MATERIALES
 function renderizar(filtro = "") {
   const consulta = filtro.trim().toLowerCase();
+
   const filtrados = ARCHIVOS.filter((item) =>
     item.nombre.toLowerCase().includes(consulta) ||
     item.tipo.toLowerCase().includes(consulta) ||
@@ -120,7 +134,8 @@ function renderizar(filtro = "") {
   );
 
   if (filtrados.length === 0) {
-    listaEl.innerHTML = '<div class="vacio">No se encontraron archivos con ese filtro.</div>';
+    listaEl.innerHTML =
+      '<div class="vacio">No se encontraron archivos con ese filtro.</div>';
     return;
   }
 
@@ -129,19 +144,29 @@ function renderizar(filtro = "") {
       <div class="archivo-imagen">
         <img src="${escaparHTML(item.imagen)}" alt="" width="64" height="64">
       </div>
+
       <div class="archivo-informacion">
         <p class="archivo-titulo">${escaparHTML(item.nombre)}</p>
-        <div class="archivo-meta">${escaparHTML(item.tipo)} · Subido: ${escaparHTML(item.fecha)}</div>
-        <div class="archivo-meta">${escaparHTML(item.descripcion)}</div>
+        <div class="archivo-meta">
+          ${escaparHTML(item.tipo)} · Subido: ${escaparHTML(item.fecha)}
+        </div>
+        <div class="archivo-meta">
+          ${escaparHTML(item.descripcion)}
+        </div>
       </div>
-      <a class="btn-descargar" href="${escaparHTML(item.ruta)}" download>Descargar</a>
+
+      <a class="btn-descargar" href="${escaparHTML(item.ruta)}" download>
+        Descargar
+      </a>
     </article>
   `).join("");
 }
 
+// GENERAR LISTA DE ACTIVIDADES
 function renderizarActividades() {
   if (ACTIVIDADES.length === 0) {
-    listaActividadesEl.innerHTML = "<li>Aún no se han agregado actividades.</li>";
+    listaActividadesEl.innerHTML =
+      "<li>Aún no se han agregado actividades.</li>";
     return;
   }
 
@@ -150,25 +175,214 @@ function renderizarActividades() {
     .join("");
 }
 
+// REGISTRO DE ALUMNOS Y ACTIVIDADES COMPLETADAS
+// Los nombres de alumnos y el avance de actividades se administra directamente desde este arreglo.
+// En "completadas" se debe escribir los índices de las actividades que ya se completaron:
+//
+// 0 = primera actividad
+// 1 = segunda actividad
+// 2 = tercera actividad
+// Etc...
+//
+// Ejemplo: completadas: [0, 1, 3]
+// significa que completo las actividades 1, 2 y 4.
+
+const ALUMNOS = {
+  A: [
+    { id: "A01", nombre: "ALVARADO SANTIAGO", completadas: [] },
+    { id: "A02", nombre: "", completadas: [] },
+    { id: "A03", nombre: "", completadas: [] },
+    { id: "A04", nombre: "", completadas: [] },
+    { id: "A05", nombre: "", completadas: [] },
+    { id: "A06", nombre: "", completadas: [] },
+    { id: "A07", nombre: "", completadas: [] },
+    { id: "A08", nombre: "", completadas: [] },
+    { id: "A09", nombre: "", completadas: [] },
+    { id: "A10", nombre: "", completadas: [] },
+    { id: "A11", nombre: "", completadas: [] },
+    { id: "A12", nombre: "", completadas: [] },
+    { id: "A13", nombre: "", completadas: [] },
+    { id: "A14", nombre: "", completadas: [] },
+    { id: "A15", nombre: "", completadas: [] },
+    { id: "A16", nombre: "", completadas: [] },
+    { id: "A17", nombre: "", completadas: [] },
+    { id: "A18", nombre: "", completadas: [] },
+    { id: "A19", nombre: "", completadas: [] },
+    { id: "A20", nombre: "", completadas: [] },
+    { id: "A21", nombre: "", completadas: [] },
+    { id: "A22", nombre: "", completadas: [] },
+    { id: "A23", nombre: "", completadas: [] },
+    { id: "A24", nombre: "", completadas: [] },
+    { id: "A25", nombre: "", completadas: [] },
+    { id: "A26", nombre: "", completadas: [] },
+    { id: "A27", nombre: "", completadas: [] },
+    { id: "A28", nombre: "", completadas: [] },
+    { id: "A29", nombre: "", completadas: [] },
+    { id: "A30", nombre: "", completadas: [] }
+  ],
+
+  B: [
+    { id: "B01", nombre: "ACOSTA CESAR", completadas: [] },
+    { id: "B02", nombre: "ALCOCER VIOLETA", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B03", nombre: "CAMACHO EVOLET", completadas: [] },
+    { id: "B04", nombre: "CAMARILLO VICENTE", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B05", nombre: "CARDENAS JORGE", completadas: [0,1] },
+    { id: "B06", nombre: "CARRERA DANNA", completadas: [] },
+    { id: "B07", nombre: "CELIS JULIAN", completadas: [] },
+    { id: "B08", nombre: "CORTES MELISSA", completadas: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] },
+    { id: "B09", nombre: "CUEVAS DIANA", completadas: [] },
+    { id: "B10", nombre: "DELGADO DIEGO", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B11", nombre: "GARCIA DULCE", completadas: [] },
+    { id: "B12", nombre: "HERNANDEZ RAFAEL", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B13", nombre: "MACIAS SARA", completadas: [] },
+    { id: "B14", nombre: "MANRIQUEZ LUZ", completadas: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] },
+    { id: "B15", nombre: "MURILLO BRYAN", completadas: [] },
+    { id: "B16", nombre: "NIEVES ETHAN", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B17", nombre: "OBLEA ANGEL", completadas: [] },
+    { id: "B18", nombre: "PEREZ WENDY", completadas: [] },
+    { id: "B19", nombre: "RAMÍREZ VERONICA", completadas: [2,3,4,5] },
+    { id: "B20", nombre: "REYES LUIS", completadas: [0,1,2,3,4,5] },
+    { id: "B21", nombre: "RIVAS RODRIGO", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B22", nombre: "RIVAS DANNA", completadas: [] },
+    { id: "B23", nombre: "RODRIGUEZ ANDREA", completadas: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] },
+    { id: "B24", nombre: "SANCHEZ ANDREA GUADALUPE", completadas: [] },
+    { id: "B25", nombre: "SANCHEZ CHRISTIAN", completadas: [] },
+    { id: "B26", nombre: "SAUCEDA JUAN", completadas: [] },
+    { id: "B27", nombre: "SERRATO EMILIANO", completadas: [] },
+    { id: "B28", nombre: "VARGAS CAMILA", completadas: [0,1,2,3,4,5,6,7] },
+    { id: "B29", nombre: "VEGA TAPIA", completadas: [] },
+    { id: "B30", nombre: "VENEGAS ROMINA", completadas: [] }
+  ]
+};
+
+// CALCULAR PORCENTAJE INDIVIDUAL
+function porcentajeAlumno(alumno) {
+  if (ACTIVIDADES.length === 0) return 0;
+
+  const completadasValidas = new Set(
+    (alumno.completadas || []).filter(
+      indice =>
+        Number.isInteger(indice) &&
+        indice >= 0 &&
+        indice < ACTIVIDADES.length
+    )
+  );
+
+  return Math.round(
+    (completadasValidas.size / ACTIVIDADES.length) * 100
+  );
+}
+
+// MOSTRAR PROGRESO DE LOS ALUMNOS
+function renderizarProgreso() {
+  const grupo = grupoProgresoEl.value;
+  const alumnosGrupo = ALUMNOS[grupo] || [];
+
+  if (alumnosGrupo.length === 0) {
+    resumenGrupoEl.textContent = `Grupo ${grupo}`;
+
+    listaProgresoEl.innerHTML = `
+      <div class="sin-alumnos">
+        Todavía no se han agregado alumnos al Grupo ${grupo}.
+        Para registrarlos, edita el arreglo ALUMNOS en el archivo JavaScript.
+      </div>
+    `;
+
+    return;
+  }
+
+  // Calcular el promedio general del grupo.
+  const totalCompletadas = alumnosGrupo.reduce(
+    (total, alumno) => total + new Set(
+      (alumno.completadas || []).filter(
+        indice =>
+          Number.isInteger(indice) &&
+          indice >= 0 &&
+          indice < ACTIVIDADES.length
+      )
+    ).size,
+    0
+  );
+
+  const totalPosibles = alumnosGrupo.length * ACTIVIDADES.length;
+
+  const promedio = totalPosibles
+    ? Math.round((totalCompletadas / totalPosibles) * 100)
+    : 0;
+
+  resumenGrupoEl.textContent =
+    `Grupo ${grupo} · ${alumnosGrupo.length} alumno(s) · Avance promedio: ${promedio}%`;
+
+  // Crear una tarjeta para cada alumno.
+  listaProgresoEl.innerHTML = alumnosGrupo.map((alumno) => {
+    const porcentaje = porcentajeAlumno(alumno);
+
+    return `
+      <article class="alumno-progreso">
+
+        <div class="alumno-cabecera">
+          <p class="alumno-nombre">
+            ${escaparHTML(alumno.nombre)}
+          </p>
+
+          <span class="alumno-porcentaje">
+            ${porcentaje}%
+          </span>
+        </div>
+
+        <div
+          class="barra-progreso"
+          role="progressbar"
+          aria-label="Progreso de ${escaparHTML(alumno.nombre)}"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="${porcentaje}"
+        >
+          <span style="width: ${porcentaje}%"></span>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+}
+
+// NAVEGACIÓN ENTRE LAS TRES VISTAS
 function cambiarVista(nombreVista) {
   Object.entries(vistas).forEach(([nombre, elemento]) => {
     const esActiva = nombre === nombreVista;
+
     elemento.hidden = !esActiva;
     elemento.classList.toggle("activa", esActiva);
   });
 
   botonesNavegacion.forEach((boton) => {
     const esActivo = boton.dataset.vista === nombreVista;
+
     boton.classList.toggle("activo", esActivo);
     boton.setAttribute("aria-selected", String(esActivo));
   });
+
+  if (nombreVista === "progreso") {
+    renderizarProgreso();
+  }
 }
 
+// EVENTOS DE NAVEGACIÓN
 botonesNavegacion.forEach((boton) => {
-  boton.addEventListener("click", () => cambiarVista(boton.dataset.vista));
+  boton.addEventListener("click", () => {
+    cambiarVista(boton.dataset.vista);
+  });
 });
 
-buscadorEl.addEventListener("input", (evento) => renderizar(evento.target.value));
+// EVENTO DEL BUSCADOR DE MATERIALES
+buscadorEl.addEventListener("input", (evento) => {
+  renderizar(evento.target.value);
+});
 
+// EVENTO PARA CAMBIAR ENTRE GRUPO A Y GRUPO B
+grupoProgresoEl.addEventListener("change", renderizarProgreso);
+
+// INICIALIZAR LAS VISTAS
 renderizar();
 renderizarActividades();
+renderizarProgreso();

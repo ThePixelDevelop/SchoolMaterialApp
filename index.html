@@ -27,6 +27,9 @@
       <button class="nav-enlace" type="button" data-vista="actividades" aria-controls="vista-actividades" aria-selected="false">
         Actividades realizadas
       </button>
+      <button class="nav-enlace" type="button" data-vista="progreso" aria-controls="vista-progreso" aria-selected="false">
+        Progreso
+      </button>
     </nav>
 
     <!-- Solo el contenido de estas vistas cambia al navegar. -->
@@ -46,6 +49,24 @@
         <h2>Actividades realizadas por los alumnos</h2>
         <p class="indicacion-actividades">Descripción de las actividades desarrolladas durante las sesiones de clase.</p>
         <ol id="lista-actividades" class="lista-actividades"></ol>
+      </div>
+    </section>
+
+    <section id="vista-progreso" class="vista" aria-label="Progreso de los alumnos" hidden>
+      <div class="panel-progreso">
+        <h2>Progreso de actividades</h2>
+        <p class="indicacion-actividades">Selecciona un grupo para consultar el avance individual de cada alumno.</p>
+
+        <div class="selector-grupo">
+          <label for="grupo-progreso">Grupo:</label>
+          <select id="grupo-progreso">
+            <option value="A">Grupo A</option>
+            <option value="B">Grupo B</option>
+          </select>
+        </div>
+
+        <div id="resumen-grupo" class="resumen-grupo" aria-live="polite"></div>
+        <div id="lista-progreso" class="lista-progreso" aria-live="polite"></div>
       </div>
     </section>
   </main>
