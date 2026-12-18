@@ -336,6 +336,8 @@ function renderizarProgreso() {
   // CREACION DE TARJETAS INDIVIDUALES PARA CADA ALUMNO.
   listaProgresoEl.innerHTML = alumnosGrupo.map((alumno) => {
     const porcentaje = porcentajeAlumno(alumno);
+    const actividadc = alumno.completadas;
+    const AC = actividadc.map(numero => numero +1);
 
     return `
       <article class="alumno-progreso">
@@ -359,6 +361,12 @@ function renderizarProgreso() {
           aria-valuenow="${porcentaje}"
         >
           <span style="width: ${porcentaje}%"></span>
+        </div>
+
+        <div class="Actividades-entregadas">
+          <p> Actividades completadas:
+          ${escaparHTML(AC)}
+          </p>
         </div>
 
       </article>
