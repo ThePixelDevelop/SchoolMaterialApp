@@ -199,6 +199,42 @@ h1 {
   border-bottom: 0;
 }
 
+/* Panel de texto para las notas. */
+.panel-noticias {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+}
+
+.panel-noticias h2 {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.indicacion-noticias {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lista-noticias {
+  margin: 0;
+  padding-left: 1.6rem;
+}
+
+.lista-noticias li {
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lista-noticias li:last-child {
+  border-bottom: 0;
+}
+
+/* ----------------------------------- */
+
 @media (max-width: 600px) {
   body {
     padding: 1.25rem 0.75rem;
@@ -259,6 +295,8 @@ h1 {
     padding: 1.1rem;
   }
 }
+
+
 
 
 /* Vista de seguimiento del progreso por alumno y grupo. */

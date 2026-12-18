@@ -1,5 +1,9 @@
+// Array
+const NOTES = [
+  "Entregadas las memorias USB a alumnos presentes en el colegio el día 18 de Diembre de 2026."
+];
 
-// Edita este arreglo cada vez que agregues o quites archivos en la carpeta "Archivos/".
+// Arrays con cada objeto de los materiales de clase, debe editarse cada vez que se modifique la carpeta Archivos/
 const ARCHIVOS = [
   {
     nombre: "Unidad 1: Libro - Introducción a los Videojuegos",
@@ -83,10 +87,10 @@ const ARCHIVOS = [
   }
 ];
 
-// Las actividades de esta lista aparecen tanto en la segunda vista como en el seguimiento.
+// Array con las actividades realizadas, aparecen en la segunda vista y en el seguimiento de proceso de los alumnos.
 const ACTIVIDADES = [
-  "Diseño del personaje base para el videojuego (edición piskel).",
-  "Diseño del personaje base para el videojuego (edición PNG).",
+  "Diseño del personaje base (disponible en el libro) para el videojuego llevando a cabo su diseño estilo pixel art en la app web piskel, el primer archivo debe ser llamado personajebase\"nombredelalumno\" y estar en formato \".piskel\".",
+  "Diseño del personaje base hecho en la actividad 1 pero ahora siendo guardado como un archivo imagen \".png\".",
   "Creación de los cuadros de animación para representar el parpadeo del personaje (edición piskel).",
   "Creación de los cuadros de animación para representar el parpadeo del personaje (edición PNG).",
   "Desarrollo de la animación de movimiento para simular que el personaje camina (edición piskel).",
@@ -99,81 +103,6 @@ const ACTIVIDADES = [
   "Seleccionar y diseñar superficies (suelo y plataforma) que podrán usarse en el escenario del videojuego (dentro de GDevelop).",
   "Mejora del primer proyecto de videojuego (miprimervideojuego) añadiendo las superficies y creando un diseño base estilo super mario bros"
 ];
-
-const listaEl = document.getElementById("lista-archivos");
-const buscadorEl = document.getElementById("buscador");
-const listaActividadesEl = document.getElementById("lista-actividades");
-const botonesNavegacion = document.querySelectorAll(".nav-enlace");
-const grupoProgresoEl = document.getElementById("grupo-progreso");
-const resumenGrupoEl = document.getElementById("resumen-grupo");
-const listaProgresoEl = document.getElementById("lista-progreso");
-
-const vistas = {
-  materiales: document.getElementById("vista-materiales"),
-  actividades: document.getElementById("vista-actividades"),
-  progreso: document.getElementById("vista-progreso")
-};
-
-const CLAVE_ALMACENAMIENTO = "progresoActividadesTercerGrado_v1";
-
-function escaparHTML(texto) {
-  const div = document.createElement("div");
-  div.textContent = String(texto);
-  return div.innerHTML;
-}
-
-// GENERAR LISTA DE MATERIALES
-function renderizar(filtro = "") {
-  const consulta = filtro.trim().toLowerCase();
-
-  const filtrados = ARCHIVOS.filter((item) =>
-    item.nombre.toLowerCase().includes(consulta) ||
-    item.tipo.toLowerCase().includes(consulta) ||
-    item.ruta.toLowerCase().includes(consulta) ||
-    item.descripcion.toLowerCase().includes(consulta)
-  );
-
-  if (filtrados.length === 0) {
-    listaEl.innerHTML =
-      '<div class="vacio">No se encontraron archivos con ese filtro.</div>';
-    return;
-  }
-
-  listaEl.innerHTML = filtrados.map((item) => `
-    <article class="archivo">
-      <div class="archivo-imagen">
-        <img src="${escaparHTML(item.imagen)}" alt="" width="64" height="64">
-      </div>
-
-      <div class="archivo-informacion">
-        <p class="archivo-titulo">${escaparHTML(item.nombre)}</p>
-        <div class="archivo-meta">
-          ${escaparHTML(item.tipo)} · Subido: ${escaparHTML(item.fecha)}
-        </div>
-        <div class="archivo-meta">
-          ${escaparHTML(item.descripcion)}
-        </div>
-      </div>
-
-      <a class="btn-descargar" href="${escaparHTML(item.ruta)}" download>
-        Descargar
-      </a>
-    </article>
-  `).join("");
-}
-
-// GENERAR LISTA DE ACTIVIDADES
-function renderizarActividades() {
-  if (ACTIVIDADES.length === 0) {
-    listaActividadesEl.innerHTML =
-      "<li>Aún no se han agregado actividades.</li>";
-    return;
-  }
-
-  listaActividadesEl.innerHTML = ACTIVIDADES
-    .map((actividad) => `<li>${escaparHTML(actividad)}</li>`)
-    .join("");
-}
 
 // REGISTRO DE ALUMNOS Y ACTIVIDADES COMPLETADAS
 // Los nombres de alumnos y el avance de actividades se administra directamente desde este arreglo.
@@ -255,7 +184,98 @@ const ALUMNOS = {
   ]
 };
 
-// CALCULAR PORCENTAJE INDIVIDUAL
+const listaEl = document.getElementById("lista-archivos");
+const buscadorEl = document.getElementById("buscador");
+const listaNotas = document.getElementById("lista-noticias");
+const listaActividadesEl = document.getElementById("lista-actividades");
+const botonesNavegacion = document.querySelectorAll(".nav-enlace");
+const grupoProgresoEl = document.getElementById("grupo-progreso");
+const resumenGrupoEl = document.getElementById("resumen-grupo");
+const listaProgresoEl = document.getElementById("lista-progreso");
+
+// Vistas dentro de la app
+const vistas = {
+  notificaciones: document.getElementById("vista-notificacion"),
+  materiales: document.getElementById("vista-materiales"),
+  actividades: document.getElementById("vista-actividades"),
+  progreso: document.getElementById("vista-progreso")
+};
+
+const CLAVE_ALMACENAMIENTO = "progresoActividadesTercerGrado_v1";
+
+function escaparHTML(texto) {
+  const div = document.createElement("div");
+  div.textContent = String(texto);
+  return div.innerHTML;
+}
+
+// GENERANDO LISTA DE NOTICIAS DE LA CLASE
+function renderizarNotas() {
+  if (NOTES.length === 0) {
+    listaNotas.innerHTML =
+      "<li>Aún no se han agregado noticias de la clase.</li>";
+    return;
+  }
+
+  listaNotas.innerHTML = NOTES
+    .map((nota) => `<li>${escaparHTML(nota)}</li>`)
+    .join("");
+}
+
+// GENERANDO LISTA DE MATERIALES DE CLASE
+function renderizar(filtro = "") {
+  const consulta = filtro.trim().toLowerCase();
+
+  const filtrados = ARCHIVOS.filter((item) =>
+    item.nombre.toLowerCase().includes(consulta) ||
+    item.tipo.toLowerCase().includes(consulta) ||
+    item.ruta.toLowerCase().includes(consulta) ||
+    item.descripcion.toLowerCase().includes(consulta)
+  );
+
+  if (filtrados.length === 0) {
+    listaEl.innerHTML =
+      '<div class="vacio">No se encontraron archivos con ese filtro.</div>';
+    return;
+  }
+
+  listaEl.innerHTML = filtrados.map((item) => `
+    <article class="archivo">
+      <div class="archivo-imagen">
+        <img src="${escaparHTML(item.imagen)}" alt="" width="64" height="64">
+      </div>
+
+      <div class="archivo-informacion">
+        <p class="archivo-titulo">${escaparHTML(item.nombre)}</p>
+        <div class="archivo-meta">
+          ${escaparHTML(item.tipo)} · Subido: ${escaparHTML(item.fecha)}
+        </div>
+        <div class="archivo-meta">
+          ${escaparHTML(item.descripcion)}
+        </div>
+      </div>
+
+      <a class="btn-descargar" href="${escaparHTML(item.ruta)}" download>
+        Descargar
+      </a>
+    </article>
+  `).join("");
+}
+
+// GENERANDO LISTA DE ACTIVIDADES DE LAS CLASES
+function renderizarActividades() {
+  if (ACTIVIDADES.length === 0) {
+    listaActividadesEl.innerHTML =
+      "<li>Aún no se han agregado actividades.</li>";
+    return;
+  }
+
+  listaActividadesEl.innerHTML = ACTIVIDADES
+    .map((actividad) => `<li>${escaparHTML(actividad)}</li>`)
+    .join("");
+}
+
+// CALCULANDO PORCENTAJE INDIVIDUAL DE PROGRESO
 function porcentajeAlumno(alumno) {
   if (ACTIVIDADES.length === 0) return 0;
 
@@ -273,7 +293,7 @@ function porcentajeAlumno(alumno) {
   );
 }
 
-// MOSTRAR PROGRESO DE LOS ALUMNOS
+// MOSTRANDO PROGRESO INDIVIDUAL DE LOS ALUMNOS
 function renderizarProgreso() {
   const grupo = grupoProgresoEl.value;
   const alumnosGrupo = ALUMNOS[grupo] || [];
@@ -291,7 +311,7 @@ function renderizarProgreso() {
     return;
   }
 
-  // Calcular el promedio general del grupo.
+  // CALCULANDO PROMEDIO GENERAL DE PROGRESO DEL GRUPO.
   const totalCompletadas = alumnosGrupo.reduce(
     (total, alumno) => total + new Set(
       (alumno.completadas || []).filter(
@@ -313,7 +333,7 @@ function renderizarProgreso() {
   resumenGrupoEl.textContent =
     `Grupo ${grupo} · ${alumnosGrupo.length} alumno(s) · Avance promedio: ${promedio}%`;
 
-  // Crear una tarjeta para cada alumno.
+  // CREACION DE TARJETAS INDIVIDUALES PARA CADA ALUMNO.
   listaProgresoEl.innerHTML = alumnosGrupo.map((alumno) => {
     const porcentaje = porcentajeAlumno(alumno);
 
@@ -383,6 +403,7 @@ buscadorEl.addEventListener("input", (evento) => {
 grupoProgresoEl.addEventListener("change", renderizarProgreso);
 
 // INICIALIZAR LAS VISTAS
+renderizarNotas();
 renderizar();
 renderizarActividades();
 renderizarProgreso();
